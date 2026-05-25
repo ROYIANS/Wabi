@@ -1,0 +1,4 @@
+{"file": ".trellis/tasks/05-25-auth-module-jwt-token/prd.md", "reason": "验收标准和 Out of Scope"}
+{"file": ".trellis/spec/backend/quality-guidelines.md", "reason": "质量检查标准"}
+{"file": ".trellis/spec/backend/error-handling.md", "reason": "错误响应格式验证"}
+{"file": ".trellis/spec/guides/code-reuse-thinking-guide.md", "reason": "检查是否有重复逻辑"}
