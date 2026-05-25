@@ -8,7 +8,7 @@
 
 <!-- @@@auto:current-status -->
 - **Active File**: `journal-1.md`
-- **Total Sessions**: 1
+- **Total Sessions**: 2
 - **Last Active**: 2026-05-25
 <!-- @@@/auto:current-status -->
 
@@ -19,7 +19,7 @@
 <!-- @@@auto:active-documents -->
 | File | Lines | Status |
 |------|-------|--------|
-| `journal-1.md` | ~42 | Active |
+| `journal-1.md` | ~82 | Active |
 <!-- @@@/auto:active-documents -->
 
 ---
@@ -29,6 +29,7 @@
 <!-- @@@auto:session-history -->
 | # | Date | Title | Commits | Branch |
 |---|------|-------|---------|--------|
+| 2 | 2026-05-25 | 前端登录页 + HeroUI v3 + Tailwind v4 迁移 | `03ae7d3`, `9afe2eb`, `2490210`, `32abbb7`, `eba69ad`, `051e2c6`, `33d1293`, `9b6bc9c` | `main` |
 | 1 | 2026-05-25 | Auth Module + 项目骨架搭建 | `9cf8a46`, `664f8f7`, `8f0bd68` | `main` |
 <!-- @@@/auto:session-history -->
 

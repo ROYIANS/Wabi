@@ -40,3 +40,43 @@
 ### Next Steps
 
 - None - task complete
+
+
+## Session 2: 前端登录页 + HeroUI v3 + Tailwind v4 迁移
+
+**Date**: 2026-05-25
+**Task**: 前端登录页 + HeroUI v3 + Tailwind v4 迁移
+**Branch**: `main`
+
+### Summary
+
+实现前端完整认证流程（登录页、路由守卫、Token 管理）；修复 bcrypt Node 24 兼容性；迁移至 Tailwind v4 + HeroUI v3（@tailwindcss/vite + @heroui/styles）；升级 NestJS v11 + Vite v8；更新前端 spec 文档
+
+### Main Changes
+
+(Add details)
+
+### Git Commits
+
+| Hash | Message |
+|------|---------|
+| `03ae7d3` | (see git log) |
+| `9afe2eb` | (see git log) |
+| `2490210` | (see git log) |
+| `32abbb7` | (see git log) |
+| `eba69ad` | (see git log) |
+| `051e2c6` | (see git log) |
+| `33d1293` | (see git log) |
+| `9b6bc9c` | (see git log) |
+
+### Testing
+
+- [OK] (Add test results)
+
+### Status
+
+[OK] **Completed**
+
+### Next Steps
+
+- None - task complete
