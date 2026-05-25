@@ -1,0 +1,7 @@
+{"file": ".trellis/tasks/05-25-react-tanstack-heroui/prd.md", "reason": "完整需求：登录页 UI、auth 状态管理、路由守卫、token 存储与静默刷新"}
+{"file": ".trellis/spec/frontend/component-guidelines.md", "reason": "HeroUI 组件使用规范，LLM 参考地址"}
+{"file": ".trellis/spec/frontend/hook-guidelines.md", "reason": "TanStack Query useMutation 模式，禁止 useEffect 数据请求"}
+{"file": ".trellis/spec/frontend/state-management.md", "reason": "auth 状态用 React Context，server state 用 TanStack Query"}
+{"file": ".trellis/spec/frontend/type-safety.md", "reason": "Zod 表单验证，@wabi/shared 类型引用"}
+{"file": ".trellis/spec/frontend/directory-structure.md", "reason": "hooks/、stores/、routes/ 目录规范"}
+{"file": ".trellis/spec/guides/cross-layer-thinking-guide.md", "reason": "前后端 API 契约对齐（token 传递方式）"}
