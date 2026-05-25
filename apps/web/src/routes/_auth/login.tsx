@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Card, CardBody, Input } from '@heroui/react';
+import { Button, Card, CardContent, FieldError, Input, Label, Spinner, TextField } from '@heroui/react';
 import { z } from 'zod';
 import { useLogin } from '@/hooks/useLogin';
 
@@ -92,8 +92,8 @@ export function LoginPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-default-50 px-4 py-8">
       <div className="w-full max-w-[400px]">
-        <Card className="border border-default-200 shadow-none" radius="lg">
-          <CardBody className="p-8">
+        <Card className="border border-default-200 shadow-none">
+          <CardContent className="p-8">
             <div className="mb-8 text-center">
               <h1 className="text-2xl font-semibold tracking-tight text-foreground">
                 Wabi · 侘
@@ -102,37 +102,49 @@ export function LoginPage() {
             </div>
 
             <form className="flex flex-col gap-4" noValidate onSubmit={handleSubmit}>
-              <Input
-                errorMessage={fieldErrors.email}
+              <TextField
                 isInvalid={!!fieldErrors.email}
-                label="邮箱"
-                size="lg"
-                type="email"
                 value={email}
-                variant="bordered"
-                onValueChange={setEmail}
-              />
+                onChange={setEmail}
+                className="flex flex-col gap-1"
+              >
+                <Label className="text-sm font-medium text-foreground">邮箱</Label>
+                <Input
+                  type="email"
+                  className="w-full rounded-lg border border-default-300 bg-default-100 px-3 py-2 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  placeholder="请输入邮箱"
+                />
+                {fieldErrors.email && (
+                  <FieldError className="text-xs text-danger">{fieldErrors.email}</FieldError>
+                )}
+              </TextField>
 
-              <Input
-                endContent={
+              <TextField
+                isInvalid={!!fieldErrors.password}
+                value={password}
+                onChange={setPassword}
+                className="flex flex-col gap-1"
+              >
+                <Label className="text-sm font-medium text-foreground">密码</Label>
+                <div className="relative">
+                  <Input
+                    type={showPassword ? 'text' : 'password'}
+                    className="w-full rounded-lg border border-default-300 bg-default-100 px-3 py-2 pr-10 text-sm outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                    placeholder="请输入密码"
+                  />
                   <button
                     aria-label={showPassword ? '隐藏密码' : '显示密码'}
-                    className="flex items-center text-default-400 hover:text-default-600 focus:outline-none"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-default-400 hover:text-default-600 focus:outline-none"
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                   >
                     <EyeIcon open={showPassword} />
                   </button>
-                }
-                errorMessage={fieldErrors.password}
-                isInvalid={!!fieldErrors.password}
-                label="密码"
-                size="lg"
-                type={showPassword ? 'text' : 'password'}
-                value={password}
-                variant="bordered"
-                onValueChange={setPassword}
-              />
+                </div>
+                {fieldErrors.password && (
+                  <FieldError className="text-xs text-danger">{fieldErrors.password}</FieldError>
+                )}
+              </TextField>
 
               {errorMessage && (
                 <p className="text-sm text-danger" role="alert">
@@ -141,17 +153,22 @@ export function LoginPage() {
               )}
 
               <Button
-                className="mt-2"
-                color="primary"
-                fullWidth
-                isLoading={loginMutation.isPending}
-                size="lg"
+                className="mt-2 w-full"
+                variant="primary"
+                isDisabled={loginMutation.isPending}
                 type="submit"
               >
-                登录
+                {loginMutation.isPending ? (
+                  <span className="flex items-center justify-center gap-2">
+                    <Spinner size="sm" />
+                    登录中…
+                  </span>
+                ) : (
+                  '登录'
+                )}
               </Button>
             </form>
-          </CardBody>
+          </CardContent>
         </Card>
       </div>
     </div>

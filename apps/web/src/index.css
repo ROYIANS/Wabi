@@ -1,2 +1,2 @@
 @import "tailwindcss";
-@plugin "@heroui/theme";
+@import "@heroui/styles";

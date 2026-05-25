@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { addToast } from '@heroui/react';
+import { toast } from '@heroui/react';
 import type { UserProfile } from '@wabi/shared';
 import api from '@/lib/api';
 import { useAuth } from './useAuth';
@@ -28,7 +28,7 @@ export function useLogin() {
       navigate({ to: '/dashboard' });
     },
     onError: () => {
-      addToast({ title: '登录失败', description: '请检查邮箱和密码后重试', color: 'danger' });
+      toast.danger('邮箱或密码错误，请重试');
     },
   });
 }
