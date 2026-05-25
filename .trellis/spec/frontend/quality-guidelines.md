@@ -77,7 +77,29 @@ export const Route = createFileRoute('/_app/dashboard')({
 
 ---
 
-## Required Patterns
+## Tailwind & CSS Setup
+
+**Version**: Tailwind CSS v4 via `@tailwindcss/vite` Vite plugin (not PostCSS).
+
+`apps/web/src/index.css`:
+```css
+@import "tailwindcss";
+@import "@heroui/styles";
+```
+
+`apps/web/vite.config.ts` must include `tailwindcss()` plugin **before** `react()`:
+```ts
+import tailwindcss from '@tailwindcss/vite';
+plugins: [tailwindcss(), react(), VitePWA(...)]
+```
+
+`postcss.config.js` is a no-op (Tailwind v4 bypasses PostCSS via Vite plugin). Do not add `@tailwindcss/postcss` or `autoprefixer` — they conflict.
+
+> **Warning**: Do NOT use `@plugin "@heroui/theme"` in CSS — HeroUI v3 styles come from `@import "@heroui/styles"`, not a Tailwind plugin.
+
+---
+
+
 
 - All route components: default export, wrapped in TanStack Router's `createFileRoute`
 - All shared components: named export, explicit props interface

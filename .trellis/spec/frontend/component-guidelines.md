@@ -64,33 +64,57 @@ const HabitCheckItem: React.FC<{ name: string }> = ({ name }) => { ... }
 
 ## HeroUI Usage
 
-Import from `@heroui/react`. Use HeroUI's built-in `color`, `variant`, and `size` props before reaching for Tailwind overrides.
+**Version**: HeroUI v3 (`@heroui/react` + `@heroui/styles`). Always consult https://heroui.com/react/llms.txt for current API.
 
+> **Warning**: HeroUI v3 has breaking changes from v2. Do NOT use v2 patterns.
+
+### v3 Key Differences from v2
+
+| Feature | v2 (wrong) | v3 (correct) |
+|---|---|---|
+| Provider | `<HeroUIProvider>` required | **No Provider needed** |
+| Card sub-components | `CardBody`, `CardHeader` | `Card.Content`, `Card.Header` (compound) |
+| Button color | `color="primary"` | `variant="primary"` |
+| Button loading | `isLoading` | `isDisabled` + `<Spinner>` |
+| Input variant | `variant="bordered"` | no variant prop — use `TextField` compound |
+| Avatar initials | `name="ROYIANS"` | `<Avatar><Avatar.Fallback>R</Avatar.Fallback></Avatar>` |
+| Navbar | `Navbar`, `NavbarBrand`, etc. | **Removed** — use semantic HTML + Tailwind |
+| Toast trigger | `addToast({...})` | `toast.success(msg)` / `toast.danger(msg)` |
+| Toast setup | `<ToastProvider />` in main.tsx | `<ToastProvider placement="top end" />` (space-separated placement) |
+| Event handlers | `onClick` | `onPress` |
+
+### Button Variants (v3)
+`primary` | `secondary` | `tertiary` | `ghost` | `outline` | `danger` | `danger-soft`
+
+### Toast
 ```tsx
-// Good — use HeroUI variants
-<Button color="primary" variant="flat" size="sm">Save</Button>
-<Card shadow="sm" className="rounded-2xl">...</Card>
+// main.tsx — required once at app root
+import { ToastProvider } from '@heroui/react';
+<ToastProvider placement="top end" />
 
-// Good — Tailwind for layout/spacing overrides via className
-<Button color="primary" className="w-full mt-4">Log Weight</Button>
-
-// Bad — inline styles
-<Button style={{ backgroundColor: '#3b82f6' }}>Save</Button>
+// In hooks/components
+import { toast } from '@heroui/react';
+toast.success('保存成功');
+toast.danger('操作失败');
 ```
 
-Prefer HeroUI compound components over wrapping them:
-
+### Card (v3 compound)
 ```tsx
-// Good
-import { Card, CardBody, CardHeader } from '@heroui/react';
-
+import { Card } from '@heroui/react';
 <Card>
-  <CardHeader><h2>Today's Habits</h2></CardHeader>
-  <CardBody>...</CardBody>
+  <Card.Header><h2>Today's Habits</h2></Card.Header>
+  <Card.Content>...</Card.Content>
 </Card>
+```
 
-// Bad — custom wrapper around Card
-<MyCard title="Today's Habits">...</MyCard>
+### Form Input (v3 — use TextField compound)
+```tsx
+import { TextField, Label, Input, FieldError } from '@heroui/react';
+<TextField name="email" isRequired>
+  <Label>邮箱</Label>
+  <Input type="email" />
+  <FieldError />
+</TextField>
 ```
 
 ---
